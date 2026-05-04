@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="layout">
+
+    <header>
+      <span class="logo">UM</span>
+      <h1>User Manager</h1>
+    </header>
+
+    <main>
+
+      <div class="status" id="status"></div>
+
+      <section class="card">
+        <div class="card-label">New User</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Jane Doe" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="jane@example.com" autocomplete="off" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addUser()">Add User</button>
+      </section>
+
+      <section class="card">
+        <div class="card-label">Directory</div>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userList"></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="card-label">Edit User</div>
+      <div class="field">
+        <label for="editName">Name</label>
+        <input type="text" id="editName" placeholder="Name" />
+      </div>
+      <div class="field">
+        <label for="editEmail">Email</label>
+        <input type="email" id="editEmail" placeholder="Email" />
+      </div>
+      <input type="hidden" id="editId" />
+      <div class="modal-buttons">
+        <button class="btn-primary" onclick="saveEdit()">Save</button>
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
